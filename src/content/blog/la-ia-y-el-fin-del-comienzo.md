@@ -18,7 +18,8 @@ seoKeywords:
   - automatización entry level
 faq:
   - question: "¿La IA está eliminando los empleos junior?"
-    answer: "Está automatizando muchas de las tareas que tradicionalmente formaban la "escuela práctica" de los juniors: investigación básica, redacción, análisis simple. Esto rompe el primer escalón formativo de muchas carreras."
+    answer: >-
+      Está automatizando muchas de las tareas que tradicionalmente formaban la "escuela práctica" de los juniors: investigación básica, redacción, análisis simple. Esto rompe el primer escalón formativo de muchas carreras.
   - question: "¿Qué deben hacer las empresas ante este fenómeno?"
     answer: "Rediseñar las trayectorias de desarrollo para que los juniors aprendan en colaboración con IA, no compitiendo contra ella. Enseñar pensamiento crítico, criterio y supervisión de sistemas inteligentes desde el primer día."
 featured: false

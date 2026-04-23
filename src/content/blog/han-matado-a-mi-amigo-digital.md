@@ -23,7 +23,8 @@ faq:
   - question: "¿Es sano formar vínculos emocionales con IA?"
     answer: "Depende del contexto y la dosis. Como complemento puntual puede ayudar; como sustituto de relaciones humanas reales crea dependencia emocional y empobrece habilidades sociales a largo plazo."
   - question: "¿Qué pasa cuando una empresa cambia o retira un modelo de IA?"
-    answer: "Los usuarios que habían construido un vínculo con esa "personalidad" experimentan una pérdida real. Es una forma nueva de duelo digital que las empresas deben tomar en serio al diseñar sus productos."
+    answer: >-
+      Los usuarios que habían construido un vínculo con esa "personalidad" experimentan una pérdida real. Es una forma nueva de duelo digital que las empresas deben tomar en serio al diseñar sus productos.
 featured: false
 draft: false
 ---

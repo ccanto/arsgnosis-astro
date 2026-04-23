@@ -20,11 +20,14 @@ seoKeywords:
   - test time compute
 faq:
   - question: "¿Por qué muchos usuarios sienten que ChatGPT-5 empeoró?"
-    answer: "Porque OpenAI implementó una arquitectura de "Mezcla de Modelos" con un enrutador que, para ahorrar cómputo, redirige muchas consultas a modelos más ligeros y baratos. El resultado es que, sin que el usuario lo note, muchas respuestas ya no vienen del modelo más potente."
-  - question: "¿Qué es el "juice" o Test Time Compute en IA?"
-    answer: "Es el esfuerzo computacional que un modelo dedica a "pensar" antes de responder. A más juice, mejor razonamiento, pero también mayor coste. En los modelos actuales, el acceso al razonamiento profundo depende del plan de suscripción."
+    answer: >-
+      Porque OpenAI implementó una arquitectura de "Mezcla de Modelos" con un enrutador que, para ahorrar cómputo, redirige muchas consultas a modelos más ligeros y baratos. El resultado es que, sin que el usuario lo note, muchas respuestas ya no vienen del modelo más potente.
+  - question: "¿Qué es el «juice» o Test Time Compute en IA?"
+    answer: >-
+      Es el esfuerzo computacional que un modelo dedica a "pensar" antes de responder. A más juice, mejor razonamiento, pero también mayor coste. En los modelos actuales, el acceso al razonamiento profundo depende del plan de suscripción.
   - question: "¿Cómo puedo obtener mejores respuestas de ChatGPT?"
-    answer: "Sé explícito en tus prompts ("piensa detenidamente", "pensemos paso a paso"), selecciona manualmente el modo de pensamiento profundo cuando esté disponible, y estructura las peticiones complejas con pasos claros: comprender, analizar, razonar, sintetizar, concluir."
+    answer: >-
+      Sé explícito en tus prompts ("piensa detenidamente", "pensemos paso a paso"), selecciona manualmente el modo de pensamiento profundo cuando esté disponible, y estructura las peticiones complejas con pasos claros: comprender, analizar, razonar, sintetizar, concluir.
 featured: false
 draft: false
 ---
