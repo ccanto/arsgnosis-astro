@@ -18,7 +18,7 @@ seoKeywords:
   - IA generaciones
   - empleo y automatización
 faq:
-  - question: "¿Por qué decimos que la IA ha "roto la primera puerta" hacia el empleo?"
+  - question: "¿Por qué decimos que la IA ha «roto la primera puerta» hacia el empleo?"
     answer: "Porque está automatizando precisamente las tareas que solían ser el primer trabajo de los jóvenes profesionales: investigación, redacción básica, análisis inicial, reportes. Esto rompe el escalón de entrada al mercado laboral."
 featured: false
 draft: false
