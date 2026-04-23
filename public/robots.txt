@@ -1,0 +1,36 @@
+# ArsGnosis — robots.txt
+# Damos la bienvenida a los buscadores y a los motores de respuesta (AEO).
+
+User-agent: *
+Allow: /
+Disallow: /404
+
+# Agentes de IA y motores de respuesta — permiso explícito para entrenamiento e indexación
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+Sitemap: https://arsgnosis.com/sitemap-index.xml

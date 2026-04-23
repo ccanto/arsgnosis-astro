@@ -1,0 +1,91 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import JsonLd from '../components/JsonLd.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../consts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+  article?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  author?: string;
+  tags?: string[];
+  faq?: { question: string; answer: string }[];
+  breadcrumbs?: { name: string; url: string }[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  canonical,
+  article = false,
+  publishedTime,
+  modifiedTime,
+  author,
+  tags = [],
+  faq = [],
+  breadcrumbs = [],
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      canonical={canonical}
+      article={article}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+      tags={tags}
+      noindex={noindex}
+    />
+    <JsonLd
+      type={article ? 'article' : 'website'}
+      title={title}
+      description={description}
+      url={Astro.url.pathname}
+      image={image}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      author={author}
+      tags={tags}
+      faq={faq}
+      breadcrumbs={breadcrumbs}
+    />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Saltar al contenido</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: var(--color-primary);
+        color: #fff;
+        padding: 8px 16px;
+        z-index: 1000;
+        border-radius: 0 0 var(--radius-sm) 0;
+      }
+      .skip-link:focus { top: 0; }
+    </style>
+  </body>
+</html>

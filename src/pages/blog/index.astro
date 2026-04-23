@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../consts';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featured = posts[0];
+const rest = posts.slice(1);
+
+const pageTitle = 'Blog | Ideas sobre Inteligencia Artificial y Transformación del Talento';
+const pageDescription =
+  'Análisis, casos y estrategias sobre cómo los líderes pueden adoptar la Inteligencia Artificial como ventaja competitiva. Escritos por Mtro. Carlos Canto Bonilla, fundador de ArsGnosis.';
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <section class="blog-hero">
+    <div class="container">
+      <span class="eyebrow">Blog de ArsGnosis</span>
+      <h1>Ideas y estrategias para líderes que adoptan la IA</h1>
+      <p>
+        Reflexiones, análisis y casos reales sobre cómo transformar a su equipo y a su empresa
+        con Inteligencia Artificial. Sin hype, con estrategia.
+      </p>
+    </div>
+  </section>
+
+  <section class="blog-listing">
+    <div class="container">
+      {posts.length === 0 ? (
+        <p class="empty">Pronto habrá nuevos artículos publicados. Vuelve en unos días.</p>
+      ) : (
+        <>
+          {featured && (
+            <div class="featured-wrap">
+              <PostCard post={featured} featured={true} />
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div class="posts-grid">
+              {rest.map((post) => <PostCard post={post} />)}
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding: var(--space-9) 0 var(--space-7);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(255, 87, 51, 0.08), transparent 40%),
+      linear-gradient(180deg, #fff 0%, var(--color-wash) 100%);
+    text-align: center;
+  }
+
+  .blog-hero h1 {
+    max-width: 780px;
+    margin: 0 auto var(--space-5);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+
+  .blog-hero p {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .blog-listing {
+    padding: var(--space-7) 0 var(--space-9);
+  }
+
+  .featured-wrap {
+    margin-bottom: var(--space-7);
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .empty {
+    text-align: center;
+    color: var(--color-muted);
+    padding: var(--space-8) 0;
+  }
+</style>

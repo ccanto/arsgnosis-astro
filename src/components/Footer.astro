@@ -1,0 +1,159 @@
+---
+import { SITE } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="/logo.png" alt="" width="48" height="48" />
+        <div>
+          <strong>{SITE.organization.name}</strong>
+          <span>{SITE.tagline}</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="footer-nav" aria-label="Pie">
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          {SITE.nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href={SITE.author.whatsapp} target="_blank" rel="noopener">WhatsApp: {SITE.author.phone}</a></li>
+          <li><a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a></li>
+          <li>{SITE.author.location}</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Recursos</h4>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+          <li><a href="/sitemap-index.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} <strong>{SITE.organization.name}</strong>. Todos los derechos reservados.</p>
+    <p class="credit">Hecho con cuidado en {SITE.author.location.split(',')[0]}.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-primary);
+    color: #cbd5e1;
+    padding: var(--space-8) 0 var(--space-5);
+    margin-top: var(--space-10);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-7);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .footer-logo img {
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+  }
+
+  .footer-logo strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-logo span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    display: block;
+    max-width: 300px;
+  }
+
+  .footer-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .footer-nav h4 {
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: var(--space-4);
+    font-weight: 600;
+  }
+
+  .footer-nav ul {
+    list-style: none;
+  }
+
+  .footer-nav li {
+    margin-bottom: var(--space-2);
+    font-size: 0.92rem;
+  }
+
+  .footer-nav a {
+    color: #cbd5e1;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-5);
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+
+  .footer-bottom strong { color: #fff; }
+
+  .credit { font-style: italic; }
+
+  @media (max-width: 800px) {
+    .footer-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .footer-nav { grid-template-columns: repeat(2, 1fr); }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: var(--space-2);
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .footer-nav { grid-template-columns: 1fr; }
+  }
+</style>

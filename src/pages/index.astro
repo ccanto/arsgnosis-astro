@@ -1,0 +1,459 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../consts';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const pageTitle = SITE.title;
+const pageDescription = SITE.description;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="eyebrow">Consultoría en Adopción de IA</span>
+      <h1>
+        Su competencia ya usa Inteligencia Artificial.
+        <span class="highlight">Convierta a su equipo en su verdadera ventaja competitiva.</span>
+      </h1>
+      <p class="lede">
+        Deje de pensar en la IA como una simple herramienta. Le enseño a usted y a su equipo a
+        convertirla en un socio de pensamiento para innovar, decidir y liderar.
+      </p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn btn-primary">Agende su charla estratégica gratuita</a>
+        <a href="/blog" class="btn btn-secondary">Leer el blog</a>
+      </div>
+      <div class="hero-trust">
+        <span>+30 años de experiencia uniendo estrategia y tecnología.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="content-section wash">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">El problema</span>
+        <h2>
+          El verdadero <span class="highlight">riesgo</span> no es la IA, es la
+          <span class="highlight">improvisación</span>.
+        </h2>
+      </div>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="problem-icon">01</div>
+          <h3>Desconocimiento en la cúpula</h3>
+          <p>
+            La conversación sobre IA avanza más rápido que su capacidad para entenderla y ver su
+            aplicación estratégica real en el negocio.
+          </p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">02</div>
+          <h3>Potencial desperdiciado</h3>
+          <p>
+            Su equipo usa herramientas de IA de forma aislada, sin que ese uso se traduzca en
+            mayor rentabilidad o innovación para la empresa.
+          </p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">03</div>
+          <h3>Riesgos ocultos</h3>
+          <p>
+            Un uso inadecuado de la IA genera errores costosos o riesgos de seguridad y
+            confidencialidad que podrían evitarse.
+          </p>
+        </div>
+        <div class="problem-card">
+          <div class="problem-icon">04</div>
+          <h3>Ventaja competitiva en juego</h3>
+          <p>
+            Sus competidores sí están creando una estrategia de adopción coherente, ganando una
+            ventaja que después será difícil de recuperar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUCIÓN -->
+  <section class="content-section">
+    <div class="container two-col">
+      <div class="col-text">
+        <span class="eyebrow">Mi enfoque</span>
+        <h2>El Arte (<em>Ars</em>) de adoptar el Conocimiento (<em>Gnosis</em>) de la IA.</h2>
+        <p>
+          La mayoría de las consultoras le ofrecerán instalar tecnología.
+          <strong>Yo le ofrezco transformar a su gente.</strong> Mi método no se enfoca en el
+          software, se enfoca en el <em>human-ware</em>. Convierto a sus líderes y colaboradores
+          en <strong>AI Adopters</strong>.
+        </p>
+        <p>
+          Uno la visión estratégica de más de 30 años de experiencia con una inmersión total en
+          el estado del arte de la IA Generativa, creando una sinergia única entre la sabiduría
+          humana y la potencia artificial.
+        </p>
+      </div>
+      <div class="col-visual">
+        <div class="visual-card">
+          <ul class="stat-list">
+            <li>
+              <strong>Diagnóstico</strong>
+              <span>Sesión de alto impacto para usted y su cúpula.</span>
+            </li>
+            <li>
+              <strong>Capacitación</strong>
+              <span>Talleres prácticos aplicados a proyectos reales.</span>
+            </li>
+            <li>
+              <strong>Acompañamiento</strong>
+              <span>Implementación de proyectos clave con IA.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEW -->
+  {posts.length > 0 && (
+    <section class="content-section wash">
+      <div class="container">
+        <div class="section-head between">
+          <div>
+            <span class="eyebrow">Desde el blog</span>
+            <h2>Ideas y estrategias para líderes</h2>
+          </div>
+          <a href="/blog" class="btn btn-ghost">Ver todos los artículos →</a>
+        </div>
+        <div class="posts-grid">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact-section">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <span class="eyebrow">Siguiente paso</span>
+        <h2>¿Está listo para dar el siguiente paso?</h2>
+        <p>
+          Una sola conversación puede ser el punto de inflexión para su organización. Permítame
+          mostrarle el potencial real que la IA tiene reservado para su empresa.
+        </p>
+        <ul class="contact-list">
+          <li>
+            <strong>WhatsApp</strong>
+            <a href={SITE.author.whatsapp} target="_blank" rel="noopener">{SITE.author.phone}</a>
+          </li>
+          <li>
+            <strong>Correo</strong>
+            <a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a>
+          </li>
+          <li>
+            <strong>Ubicación</strong>
+            <span>{SITE.author.location}</span>
+          </li>
+        </ul>
+      </div>
+      <form class="contact-form" action="/enviar_correo.php" method="POST">
+        <h3>Agende su sesión</h3>
+        <div class="form-row">
+          <label>
+            <span>Nombre completo</span>
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            <span>Correo electrónico</span>
+            <input type="email" name="email" required />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Teléfono / WhatsApp</span>
+            <input type="tel" name="phone" required />
+          </label>
+          <label>
+            <span>Empresa</span>
+            <input type="text" name="company" />
+          </label>
+        </div>
+        <label>
+          <span>¿Qué le gustaría lograr?</span>
+          <textarea name="message" rows="3"></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: var(--space-9) 0 var(--space-8);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255, 87, 51, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(10, 42, 67, 0.08), transparent 40%),
+      linear-gradient(180deg, #fff 0%, var(--color-wash) 100%);
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4rem);
+    margin-bottom: var(--space-5);
+    letter-spacing: -0.025em;
+  }
+
+  .hero h1 .highlight {
+    display: block;
+    color: var(--color-accent);
+    margin-top: var(--space-3);
+  }
+
+  .lede {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    color: var(--color-muted);
+    max-width: 720px;
+    margin: 0 auto var(--space-6);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-trust {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .content-section {
+    padding: var(--space-9) 0;
+  }
+
+  .content-section.wash { background: var(--color-wash); }
+
+  .section-head {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto var(--space-7);
+  }
+
+  .section-head.between {
+    display: flex;
+    text-align: left;
+    max-width: none;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    flex-wrap: wrap;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .problem-card {
+    background: #fff;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-rule);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .problem-icon {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--space-3);
+  }
+
+  .problem-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-3);
+  }
+
+  .problem-card p {
+    color: var(--color-ink-soft);
+    font-size: 0.98rem;
+    margin: 0;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .col-text h2 { margin-bottom: var(--space-5); }
+
+  .visual-card {
+    background: var(--color-primary);
+    color: #fff;
+    padding: var(--space-7);
+    border-radius: var(--radius-xl);
+    background-image: radial-gradient(circle at 80% 0%, rgba(255, 87, 51, 0.2), transparent 60%);
+  }
+
+  .stat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .stat-list li {
+    padding-left: var(--space-5);
+    border-left: 3px solid var(--color-accent);
+  }
+
+  .stat-list strong {
+    display: block;
+    font-family: var(--font-display);
+    color: #fff;
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .stat-list span {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .contact-section {
+    padding: var(--space-9) 0;
+    background: linear-gradient(180deg, #fff 0%, var(--color-primary-100) 100%);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .contact-text h2 { margin-bottom: var(--space-4); }
+
+  .contact-text p {
+    color: var(--color-ink-soft);
+    font-size: 1.05rem;
+    margin-bottom: var(--space-6);
+  }
+
+  .contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .contact-list strong {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-form {
+    background: #fff;
+    padding: var(--space-7);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .contact-form h3 { margin-bottom: 0; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  .contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .contact-form span {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font: inherit;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    background: var(--color-wash);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    background: #fff;
+  }
+
+  .contact-form button { margin-top: var(--space-3); }
+
+  @media (max-width: 900px) {
+    .two-col,
+    .contact-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .section-head.between { flex-direction: column; align-items: flex-start; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-list li { grid-template-columns: 100px 1fr; }
+  }
+</style>

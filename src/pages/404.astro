@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada (404)" description="La página que buscas no existe o fue movida." noindex={true}>
+  <section class="error-section">
+    <div class="container">
+      <span class="eyebrow">Error 404</span>
+      <h1>La página que buscas se ha movido de lugar.</h1>
+      <p>
+        No pasa nada. Estas son las rutas que sí funcionan y pueden ayudarte:
+      </p>
+      <div class="actions">
+        <a href="/" class="btn btn-primary">Ir al inicio</a>
+        <a href="/blog" class="btn btn-secondary">Explorar el blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error-section {
+    padding: var(--space-10) 0;
+    text-align: center;
+  }
+
+  .error-section h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    max-width: 720px;
+    margin: 0 auto var(--space-5);
+  }
+
+  .error-section p {
+    color: var(--color-muted);
+    margin-bottom: var(--space-6);
+  }
+
+  .actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+import { SITE } from '../consts';
+
+interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  type: 'website' | 'article';
+  title: string;
+  description: string;
+  url: string;
+  image?: string;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  author?: string;
+  tags?: string[];
+  faq?: FAQItem[];
+  breadcrumbs?: { name: string; url: string }[];
+}
+
+const {
+  type,
+  title,
+  description,
+  url,
+  image,
+  publishedTime,
+  modifiedTime,
+  author = SITE.author.name,
+  tags = [],
+  faq = [],
+  breadcrumbs = [],
+} = Astro.props;
+
+const fullUrl = new URL(url, SITE.url).toString();
+const ogImage = image ? new URL(image, SITE.url).toString() : `${SITE.url}/logo.png`;
+
+const authorSchema = {
+  '@type': 'Person',
+  name: SITE.author.name,
+  alternateName: SITE.author.shortName,
+  url: SITE.author.url,
+  jobTitle: SITE.author.jobTitle,
+  email: SITE.author.email,
+  telephone: SITE.author.phone,
+  description: SITE.author.bio,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mérida',
+    addressRegion: 'Yucatán',
+    addressCountry: 'MX',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: SITE.organization.name,
+    url: SITE.url,
+  },
+};
+
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': `${SITE.url}#organization`,
+  name: SITE.organization.name,
+  url: SITE.url,
+  logo: {
+    '@type': 'ImageObject',
+    url: SITE.organization.logo,
+  },
+  description: SITE.description,
+  foundingDate: SITE.organization.foundingDate,
+  founder: authorSchema,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mérida',
+    addressRegion: 'Yucatán',
+    addressCountry: 'MX',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: SITE.author.phone,
+    contactType: 'customer service',
+    areaServed: ['MX', 'LATAM'],
+    availableLanguage: ['Spanish', 'English'],
+  },
+  sameAs: SITE.organization.sameAs,
+};
+
+let schema: any;
+
+if (type === 'website') {
+  schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationSchema,
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE.url}#website`,
+        url: SITE.url,
+        name: SITE.name,
+        description: SITE.description,
+        publisher: { '@id': `${SITE.url}#organization` },
+        inLanguage: SITE.locale,
+      },
+      {
+        '@type': 'ProfessionalService',
+        name: SITE.organization.name,
+        image: SITE.organization.logo,
+        description:
+          'Consultoría y capacitación en adopción de Inteligencia Artificial para líderes, ejecutivos y equipos empresariales.',
+        priceRange: '$$$',
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Mérida',
+          addressRegion: 'Yucatán',
+          addressCountry: 'MX',
+        },
+        areaServed: [
+          { '@type': 'Country', name: 'Mexico' },
+          { '@type': 'Place', name: 'Latin America' },
+        ],
+        serviceType: [
+          'Consultoría en Inteligencia Artificial',
+          'Capacitación en IA Generativa',
+          'Coaching ejecutivo en IA',
+          'Adopción empresarial de IA',
+        ],
+      },
+    ],
+  };
+} else if (type === 'article') {
+  const graph: any[] = [
+    organizationSchema,
+    {
+      '@type': 'Article',
+      '@id': `${fullUrl}#article`,
+      headline: title,
+      description,
+      image: ogImage,
+      datePublished: publishedTime?.toISOString(),
+      dateModified: (modifiedTime || publishedTime)?.toISOString(),
+      author: authorSchema,
+      publisher: { '@id': `${SITE.url}#organization` },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': fullUrl },
+      keywords: tags.join(', '),
+      inLanguage: SITE.locale,
+      articleSection: 'Inteligencia Artificial',
+    },
+  ];
+
+  if (faq.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${fullUrl}#faq`,
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  if (breadcrumbs.length > 0) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((bc, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: bc.name,
+        item: new URL(bc.url, SITE.url).toString(),
+      })),
+    });
+  }
+
+  schema = {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

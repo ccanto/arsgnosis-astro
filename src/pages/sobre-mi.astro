@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const title = `Sobre ${SITE.author.name} — Consultor en Adopción de IA`;
+const description = `${SITE.author.bio} Fundador de ${SITE.organization.name} en ${SITE.author.location}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="about-hero">
+    <div class="container about-inner">
+      <div class="about-text">
+        <span class="eyebrow">Sobre mí</span>
+        <h1>{SITE.author.name}</h1>
+        <p class="lede">{SITE.author.jobTitle} · Fundador de {SITE.organization.name}.</p>
+        <p>
+          Mi pasión es ser un puente entre el potencial humano y el poder de la tecnología. A
+          lo largo de mi carrera he aprendido que las herramientas más avanzadas son inútiles si
+          las personas no desarrollan la mentalidad correcta para usarlas.
+        </p>
+        <p>
+          Mi misión es simple: darle a usted y a su equipo la confianza, el conocimiento y las
+          habilidades prácticas para que no solo adopten la Inteligencia Artificial, sino que la
+          dominen y la pongan a trabajar para alcanzar sus metas más ambiciosas.
+        </p>
+        <p>
+          Más de 30 años de experiencia uniendo estrategia empresarial con el estado del arte de
+          la IA Generativa. Trabajo con directivos y equipos ejecutivos que entienden que la
+          ventaja competitiva del futuro no está en la herramienta, sino en la cabeza de quien
+          la usa.
+        </p>
+        <div class="about-actions">
+          <a href="/#contacto" class="btn btn-primary">Agendar charla estratégica</a>
+          <a href="/blog" class="btn btn-secondary">Leer mis artículos</a>
+        </div>
+      </div>
+      <aside class="about-meta">
+        <dl>
+          <dt>Ubicación</dt>
+          <dd>{SITE.author.location}</dd>
+          <dt>WhatsApp</dt>
+          <dd><a href={SITE.author.whatsapp} target="_blank" rel="noopener">{SITE.author.phone}</a></dd>
+          <dt>Correo</dt>
+          <dd><a href={`mailto:${SITE.author.email}`}>{SITE.author.email}</a></dd>
+          <dt>Idiomas</dt>
+          <dd>Español · Inglés</dd>
+          <dt>Especialidades</dt>
+          <dd>IA Generativa · Coaching ejecutivo · Estrategia de adopción · Transformación cultural</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: var(--space-9) 0;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255, 87, 51, 0.06), transparent 40%),
+      linear-gradient(180deg, #fff 0%, var(--color-wash) 100%);
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .about-text h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .lede {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: var(--space-6);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-ink-soft);
+  }
+
+  .about-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-5);
+  }
+
+  .about-meta {
+    background: #fff;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-rule);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-meta dl {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .about-meta dt {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  .about-meta dd {
+    font-size: 0.98rem;
+    color: var(--color-ink);
+    margin-top: var(--space-1);
+  }
+
+  @media (max-width: 900px) {
+    .about-inner { grid-template-columns: 1fr; }
+    .about-meta { position: static; }
+  }
+</style>
